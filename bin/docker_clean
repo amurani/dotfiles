@@ -1,4 +1,43 @@
 #!/usr/bin/env bash
-# docker_clean — remove exited containers and dangling images
-docker rm $(docker ps -q -f 'status=exited')
-docker rmi $(docker images -q -f 'dangling=true')
+# docker_clean — clean up Docker resources
+# Usage: docker_clean [--hard]
+#   default: prune stopped containers, dangling images, unused networks, build cache
+#   --hard:  stop and remove ALL containers, images, volumes, networks, and build cache
+
+set -euo pipefail
+
+hard=false
+[[ "${1:-}" == "--hard" ]] && hard=true
+
+if $hard; then
+  echo "WARNING: This will stop and remove ALL Docker containers, images, volumes, and networks."
+  read -r -p "Are you sure? [y/N] " confirm
+  [[ "$confirm" =~ ^[yY]$ ]] || { echo "Aborted."; exit 0; }
+
+  echo "==> Stopping all running containers..."
+  running=$(docker ps -q)
+  [[ -n "$running" ]] && docker stop $running || echo "    No running containers."
+
+  echo "==> Removing all containers..."
+  all_containers=$(docker ps -a -q)
+  [[ -n "$all_containers" ]] && docker rm -f $all_containers || echo "    No containers."
+
+  echo "==> Removing all images..."
+  all_images=$(docker images -a -q)
+  [[ -n "$all_images" ]] && docker rmi -f $all_images || echo "    No images."
+
+  echo "==> Removing all volumes..."
+  docker volume prune -f
+
+  echo "==> Removing all networks..."
+  docker network prune -f
+
+  echo "==> Clearing build cache..."
+  docker builder prune -f
+
+  echo "Done. Docker is clean."
+else
+  echo "==> Pruning stopped containers, unused networks, dangling images, and build cache..."
+  docker system prune -f
+  echo "Done."
+fi
