@@ -13,3 +13,10 @@
 [ -f "$HOME/.dotfiles/shell/common.sh" ] && source "$HOME/.dotfiles/shell/common.sh"
 
 # zprof
+
+# opencode
+export PATH=/Users/kevinmurani/.opencode/bin:$PATH
+
+# Qwen Code PATH block begin
+export PATH='/Users/kevinmurani/.local/bin':$PATH
+# Qwen Code PATH block end
