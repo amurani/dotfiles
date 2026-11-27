@@ -20,3 +20,12 @@ export PATH=/Users/kevinmurani/.opencode/bin:$PATH
 # Qwen Code PATH block begin
 export PATH='/Users/kevinmurani/.local/bin':$PATH
 # Qwen Code PATH block end
+
+# >>> fabric >>>
+# Managed by Fabric (v1). Edits inside this block may be overwritten.
+# Remove with `fabric path disable`, or just delete this block.
+[ -x "$HOME/.fabric/bin/fabric" ] && export PATH="$HOME/.fabric/bin:$PATH"
+# <<< fabric <<<
+
+# bpages CLI
+export PATH="$HOME/.bpages/bin:$PATH"

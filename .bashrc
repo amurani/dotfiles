@@ -8,3 +8,7 @@
 
 # bash-specific interactive config.
 [ -f "$HOME/.dotfiles/bash/init.bash" ] && source "$HOME/.dotfiles/bash/init.bash"
+. "$HOME/.cargo/env"
+
+# bpages CLI
+export PATH="$HOME/.bpages/bin:$PATH"

@@ -3,3 +3,4 @@
 if [ -f "$HOME/.dotfiles/shell/env.sh" ]; then
     . "$HOME/.dotfiles/shell/env.sh"
 fi
+. "$HOME/.cargo/env"
