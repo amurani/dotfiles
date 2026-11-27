@@ -1,0 +1,6 @@
+rex.bind("cmd+v", "pane.paste")
+rex.bind("alt+right", "pane.send_key", { key = "alt+f" })
+rex.bind("cmd+up", "pane.focus", { direction = "up" })
+rex.bind("cmd+down", "pane.focus", { direction = "down" })
+rex.bind("cmd+left", "pane.focus", { direction = "left" })
+rex.bind("cmd+right", "pane.focus", { direction = "right" })
